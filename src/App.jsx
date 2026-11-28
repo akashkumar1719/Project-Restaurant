@@ -288,7 +288,7 @@ function Gallery() {
 
       {/* Gallery Heading */}
       <div className="gallery-heading">
-        <p className="eyebrow">A GLIMPSE INTO LUMIÈRE</p>
+        <p className="eyebrow">A GLIMPSE INTO ASTRIX</p>
 
         <h2>
           Moments Worth <span>Remembering.</span>
@@ -296,7 +296,7 @@ function Gallery() {
 
         <p>
           Explore the flavours, atmosphere and experiences
-          that make every visit to LUMIÈRE special.
+          that make every visit to ASTRIX special.
         </p>
       </div>
 
@@ -963,7 +963,7 @@ function Contact() {
             <span className="contact-icon">✉</span>
             <div>
               <h4>Email Address</h4>
-              <p>hello@lumiere-demo.com</p>
+              <p>hello@astrix-demo.com</p>
             </div>
           </div>
 
@@ -1112,7 +1112,7 @@ function Contact() {
       {/* Google Maps */}
       <div className="contact-map-heading">
         <p className="eyebrow">FIND US HERE</p>
-        <h3>Visit <span>LUMIÈRE.</span></h3>
+        <h3>Visit <span>ASTRIX.</span></h3>
       </div>
 
       <div className="contact-map">
@@ -1136,7 +1136,7 @@ function Footer() {
       <div className="footer-container">
 
         <div className="footer-brand">
-          <a href="#" className="footer-logo">LUMIÈRE<span>.</span></a>
+          <a href="#" className="footer-logo">ASTRIX<span>.</span></a>
           <p>
             Experience exceptional dining where passion,
             creativity, and unforgettable flavours come together.
@@ -1170,14 +1170,14 @@ function Footer() {
           <h3>Get In Touch</h3>
           <p>Chennai, Tamil Nadu, India</p>
           <p>+91 98765 43210</p>
-          <p>hello@lumiere-demo.com</p>
+          <p>hello@astrix-demo.com</p>
           <a href="#contact">Send us a message →</a>
         </div>
 
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} LUMIÈRE Restaurant. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} ASTRIX Restaurant. All rights reserved.</p>
         <a href="#home">Back to top ↑</a>
       </div>
     </footer>
@@ -1194,7 +1194,7 @@ function App() {
       {/* Navigation */}
       <header className="navbar">
         <a href="#home" className="logo">
-          LUMIÈRE<span>.</span>
+          ASTRIX<span>.</span>
           <small>MODERN DINING</small>
         </a>
 
@@ -1230,7 +1230,7 @@ function App() {
 
             <p className="hero-description">
               Discover exceptional flavours, thoughtful ingredients
-              and unforgettable moments at LUMIÈRE.
+              and unforgettable moments at ASTRIX.
             </p>
 
             <div className="hero-buttons">
@@ -1282,7 +1282,7 @@ function App() {
       </h2>
 
       <p className="about-description">
-        At LUMIÈRE, we believe that exceptional dining begins
+        At ASTRIX, we believe that exceptional dining begins
         with a passion for great food and a love for bringing
         people together.
       </p>
@@ -1388,7 +1388,7 @@ function App() {
 
     <div className="chef-signature">
       <span>✦</span>
-      <p>THE LUMIÈRE CULINARY TEAM</p>
+      <p>THE ASTRIX CULINARY TEAM</p>
     </div>
   </div>
 
