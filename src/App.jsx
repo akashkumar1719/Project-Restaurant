@@ -1,6 +1,41 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
 
+
+function useScrollReveal(selector, dependency = null) {
+  useEffect(() => {
+    const elements = document.querySelectorAll(selector);
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => {
+        element.classList.add("is-visible");
+      });
+
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    elements.forEach((element) => {
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, [selector, dependency]);
+}
 
 const foodItems = [
   {
@@ -87,6 +122,7 @@ const categories = [
 
 function Menu() {
   const [activeCategory, setActiveCategory] = useState("All");
+    useScrollReveal(".food-card, .food-card .food-image", activeCategory);
 
   const filteredItems =
     activeCategory === "All"
@@ -253,6 +289,8 @@ const galleryCategories = [
 function Gallery() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedImage, setSelectedImage] = useState(null);
+
+    useScrollReveal(".gallery-card", activeCategory);
 
   const filteredImages =
     activeCategory === "All"
@@ -1186,8 +1224,11 @@ function Footer() {
 
 
 
-
 function App() {
+
+  useScrollReveal(
+  ".hero, .about-image-wrapper, .about-main-image, .chef-image"
+);
   return (
     <div className="website">
 

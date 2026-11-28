@@ -2166,3 +2166,149 @@ img {
 }
 
 
+
+/* =================================
+   ASTRIX MOBILE IMAGE ZOOM ANIMATION
+================================= */
+
+/* HOME HERO BACKGROUND ZOOM */
+
+.hero.is-visible {
+  animation: astrixHeroZoom 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  background-size: 110% auto;
+}
+
+@keyframes astrixHeroZoom {
+  from {
+    background-size: 125% auto;
+  }
+
+  to {
+    background-size: 110% auto;
+  }
+}
+
+/* OUR STORY IMAGE - SCROLL ZOOM */
+
+.about-image-wrapper {
+  overflow: hidden;
+}
+
+.about-main-image {
+  transform: scale(0.8);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-main-image.is-visible {
+  transform: scale(1);
+  animation: astrixStoryZoom 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes astrixStoryZoom {
+  from {
+    transform: scale(0.8);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* OUR STORY IMAGE ZOOM */
+
+.about-main-image.is-visible {
+  animation: astrixZoomIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+}
+
+@media (max-width: 650px) {
+
+  /* Cards and image sections reveal on scroll */
+
+  .food-card,
+  .gallery-card,
+  .about-image-wrapper,
+  .chef-image {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+
+  /* Reveal elements when they enter the screen */
+
+  .food-card.is-visible,
+  .gallery-card.is-visible,
+  .about-image-wrapper.is-visible,
+  .chef-image.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Zoom IN when images enter the screen */
+
+ /* Menu and Gallery image zoom */
+
+.food-image.is-visible,
+.food-card.is-visible .food-image,
+.gallery-card.is-visible img,
+.about-image-wrapper.is-visible .about-main-image,
+.chef-image.is-visible img {
+  animation: astrixZoomIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+}
+
+  @keyframes astrixZoomIn {
+    from {
+      transform: scale(0.75);
+    }
+
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* Prevent sticky touch hover effects */
+
+  .food-card:hover,
+  .gallery-card:hover {
+    transform: translateY(0);
+  }
+
+  .food-card:hover .food-image,
+  .gallery-card:hover img {
+    transform: none;
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (max-width: 650px) and (prefers-reduced-motion: reduce) {
+
+  .food-card,
+  .gallery-card,
+  .about-image-wrapper,
+  .chef-image {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .food-card.is-visible .food-image,
+  .gallery-card.is-visible img,
+  .about-image-wrapper.is-visible .about-main-image,
+  .chef-image.is-visible img {
+    animation: none;
+  }
+
+  .hero.is-visible,
+.about-main-image.is-visible {
+  animation: none;
+}
+
+.about-main-image.is-visible {
+  animation: none;
+  transform: none;
+}
+}
