@@ -63,7 +63,7 @@ const foodItems = [
     category: "Drinks",
     price: 179,
     description: "Refreshing berry blend with mint and citrus.",
-    image: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=700",
+    image: "https://quickpreprecipes.com/wp-content/uploads/2025/08/berry-mocktail_9547-1024x768.jpg",
     tag: "REFRESHING"
   },
   {
@@ -1152,10 +1152,10 @@ function Footer() {
         <div className="footer-links">
           <h3>Quick Links</h3>
           <a href="#home">Home</a>
-          <a href="#about">About Us</a>
+          <a href="#about">Our Story</a>
           <a href="#menu">Our Menu</a>
-          <a href="#gallery">Gallery</a>
           <a href="#reservation">Reservations</a>
+          <a href="#gallery">Gallery</a>
           <a href="#contact">Contact</a>
         </div>
 
@@ -1199,14 +1199,13 @@ function App() {
         </a>
 
         <nav className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">Our Story</a>
-          <a href="#menu">Menu</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#reservation">Reservation</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
+  <a href="#home">Home</a>
+  <a href="#about">Our Story</a>
+  <a href="#menu">Menu</a>
+  <a href="#reservation">Reservation</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+</nav>
         <a href="#reservation" className="nav-button">
           Book a Table ↗
         </a>
