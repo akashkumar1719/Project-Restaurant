@@ -2167,63 +2167,15 @@ img {
 
 
 
-/* =================================
-   ASTRIX MOBILE IMAGE ZOOM ANIMATION
-================================= */
-
-/* HOME HERO BACKGROUND ZOOM */
-
-.hero.is-visible {
-  animation: astrixHeroZoom 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-  background-size: 110% auto;
-}
-
-@keyframes astrixHeroZoom {
-  from {
-    background-size: 125% auto;
-  }
-
-  to {
-    background-size: 110% auto;
-  }
-}
-
-/* OUR STORY IMAGE - SCROLL ZOOM */
-
-.about-image-wrapper {
-  overflow: hidden;
-}
-
-.about-main-image {
-  transform: scale(0.8);
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.about-main-image.is-visible {
-  transform: scale(1);
-  animation: astrixStoryZoom 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes astrixStoryZoom {
-  from {
-    transform: scale(0.8);
-  }
-
-  to {
-    transform: scale(1);
-  }
-}
-
-/* OUR STORY IMAGE ZOOM */
-
-.about-main-image.is-visible {
-  animation: astrixZoomIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transform-origin: center center;
-}
+/* =========================================
+   ASTRIX - MOBILE SCROLL IMAGE ZOOM SYSTEM
+========================================= */
 
 @media (max-width: 650px) {
 
-  /* Cards and image sections reveal on scroll */
+  /* ---------------------------------
+     IMAGE SECTION REVEAL
+  --------------------------------- */
 
   .food-card,
   .gallery-card,
@@ -2232,11 +2184,10 @@ img {
     opacity: 0;
     transform: translateY(25px);
     transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
+      opacity 0.65s ease,
+      transform 0.65s ease;
+    will-change: opacity, transform;
   }
-
-  /* Reveal elements when they enter the screen */
 
   .food-card.is-visible,
   .gallery-card.is-visible,
@@ -2246,22 +2197,13 @@ img {
     transform: translateY(0);
   }
 
-  /* Zoom IN when images enter the screen */
+  /* ---------------------------------
+     COMMON IMAGE ZOOM ANIMATION
+  --------------------------------- */
 
- /* Menu and Gallery image zoom */
-
-.food-image.is-visible,
-.food-card.is-visible .food-image,
-.gallery-card.is-visible img,
-.about-image-wrapper.is-visible .about-main-image,
-.chef-image.is-visible img {
-  animation: astrixZoomIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transform-origin: center center;
-}
-
-  @keyframes astrixZoomIn {
+  @keyframes astrixScrollZoom {
     from {
-      transform: scale(0.75);
+      transform: scale(0.78);
     }
 
     to {
@@ -2269,11 +2211,99 @@ img {
     }
   }
 
-  /* Prevent sticky touch hover effects */
+  /* HOME HERO BACKGROUND ZOOM */
+
+  .hero {
+    background-size: 110% auto;
+    background-position: 60% center;
+  }
+
+  .hero.is-visible {
+    animation: astrixHeroScrollZoom 1.2s
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes astrixHeroScrollZoom {
+    from {
+      background-size: 125% auto;
+    }
+
+    to {
+      background-size: 110% auto;
+    }
+  }
+
+  /* ---------------------------------
+     OUR STORY IMAGE
+  --------------------------------- */
+
+  .about-image-wrapper {
+    overflow: hidden;
+  }
+
+  .about-image-wrapper.is-visible .about-main-image,
+  .about-main-image.is-visible {
+    animation: astrixScrollZoom 1.2s
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: center center;
+  }
+
+  /* Keep the label visible inside the image wrapper */
+
+  .about-image-label {
+    left: 0;
+  }
+
+  /* ---------------------------------
+     CHEF IMAGE
+  --------------------------------- */
+
+  .chef-image {
+    overflow: hidden;
+  }
+
+  .chef-image.is-visible img {
+    animation: astrixScrollZoom 1.2s
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: center center;
+  }
+
+  /* ---------------------------------
+     MENU IMAGES
+  --------------------------------- */
+
+  .food-image {
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  .food-image.is-visible,
+  .food-card.is-visible .food-image {
+    animation: astrixScrollZoom 1.1s
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: center center;
+  }
+
+  /* ---------------------------------
+     GALLERY IMAGES
+  --------------------------------- */
+
+  .gallery-card img {
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  .gallery-card.is-visible img {
+    animation: astrixScrollZoom 1.1s
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: center center;
+  }
+
+  /* Disable sticky hover effects on touch devices */
 
   .food-card:hover,
   .gallery-card:hover {
-    transform: translateY(0);
+    transform: none;
   }
 
   .food-card:hover .food-image,
@@ -2282,7 +2312,9 @@ img {
   }
 }
 
-/* Accessibility: respect reduced-motion preferences */
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
 
 @media (max-width: 650px) and (prefers-reduced-motion: reduce) {
 
@@ -2295,20 +2327,14 @@ img {
     transition: none;
   }
 
-  .food-card.is-visible .food-image,
-  .gallery-card.is-visible img,
-  .about-image-wrapper.is-visible .about-main-image,
-  .chef-image.is-visible img {
-    animation: none;
-  }
-
   .hero.is-visible,
-.about-main-image.is-visible {
-  animation: none;
-}
-
-.about-main-image.is-visible {
-  animation: none;
-  transform: none;
-}
+  .about-main-image.is-visible,
+  .about-image-wrapper.is-visible .about-main-image,
+  .chef-image.is-visible img,
+  .food-image.is-visible,
+  .food-card.is-visible .food-image,
+  .gallery-card.is-visible img {
+    animation: none;
+    transform: none;
+  }
 }

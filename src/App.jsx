@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 
-
 function useScrollReveal(selector, dependency = null) {
   useEffect(() => {
     const elements = document.querySelectorAll(selector);
@@ -19,13 +18,14 @@ function useScrollReveal(selector, dependency = null) {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+          } else {
+            entry.target.classList.remove("is-visible");
           }
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -35px 0px"
+        threshold: 0.05,
+        rootMargin: "0px 0px 100px 0px"
       }
     );
 
@@ -290,8 +290,7 @@ function Gallery() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedImage, setSelectedImage] = useState(null);
 
-    useScrollReveal(".gallery-card", activeCategory);
-
+   useScrollReveal(".gallery-card", activeCategory);
   const filteredImages =
     activeCategory === "All"
       ? galleryItems
@@ -1226,7 +1225,7 @@ function Footer() {
 
 function App() {
 
-  useScrollReveal(
+ useScrollReveal(
   ".hero, .about-image-wrapper, .about-main-image, .chef-image"
 );
   return (
