@@ -4115,3 +4115,296 @@ section {
   }
 }
 
+/* =========================================
+   ASTRIX - LOGIN & SIGNUP AUTHENTICATION
+========================================= */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background:
+    linear-gradient(rgba(15, 15, 13, 0.88), rgba(15, 15, 13, 0.94)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600")
+    center / cover no-repeat;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 45px;
+  background: #201f1b;
+  border: 1px solid rgba(200, 169, 107, 0.35);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  animation: authFadeIn 0.6s ease;
+}
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.auth-brand h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  letter-spacing: 3px;
+  color: #f7f2e9;
+}
+
+.auth-brand h1 span {
+  color: #c8a96b;
+}
+
+.auth-brand p {
+  margin-top: 8px;
+  color: #aaa69d;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.auth-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.auth-heading h2 span {
+  color: #c8a96b;
+  font-style: italic;
+}
+
+.auth-heading p {
+  color: #aaa69d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.auth-form label {
+  color: #e6dfd2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 15px;
+  background: #171714;
+  border: 1px solid #45433b;
+  color: #f7f2e9;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.auth-form input:focus {
+  border-color: #c8a96b;
+}
+
+.auth-form input::placeholder {
+  color: #77736a;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 16px;
+  margin-top: 8px;
+  background: #c8a96b;
+  border: 1px solid #c8a96b;
+  color: #171714;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auth-submit:hover {
+  background: #e0c58e;
+  border-color: #e0c58e;
+  transform: translateY(-2px);
+}
+
+.auth-switch {
+  margin-top: 25px;
+  text-align: center;
+  color: #aaa69d;
+  font-size: 12px;
+}
+
+.auth-switch button {
+  background: transparent;
+  border: none;
+  color: #c8a96b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.auth-switch button:hover {
+  color: #e0c58e;
+  text-decoration: underline;
+}
+
+.auth-message {
+  padding: 12px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.auth-message.error {
+  background: rgba(150, 45, 45, 0.15);
+  border: 1px solid #9b4545;
+  color: #ffaaaa;
+}
+
+.auth-message.success {
+  background: rgba(65, 110, 55, 0.15);
+  border: 1px solid #55724b;
+  color: #c9e8bd;
+}
+
+.auth-back {
+  display: block;
+  margin-top: 25px;
+  text-align: center;
+  color: #aaa69d;
+  font-size: 11px;
+  transition: color 0.3s;
+}
+
+.auth-back:hover {
+  color: #c8a96b;
+}
+
+/* AUTH RESPONSIVE DESIGN */
+
+@media (max-width: 500px) {
+  .auth-page {
+    padding: 25px 15px;
+  }
+
+  .auth-card {
+    padding: 30px 22px;
+  }
+
+  .auth-brand h1 {
+    font-size: 33px;
+  }
+
+  .auth-heading h2 {
+    font-size: 29px;
+  }
+}
+
+.nav-auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-login-button {
+  background: transparent;
+  border: none;
+  color: #f5f0e8;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.nav-login-button:hover {
+  color: #c8a96b;
+}
+
+.nav-user-name {
+  color: #c8a96b;
+  font-size: 13px;
+}
+
+.nav-auth-actions .nav-button {
+  cursor: pointer;
+  font: inherit;
+}
+
+@media (max-width: 768px) {
+  .nav-auth-actions {
+    gap: 10px;
+  }
+
+  .nav-user-name {
+    display: none;
+  }
+}
+
+/* ================================
+   ASTRIX LOGOUT BUTTON STYLE
+================================ */
+
+.nav-auth-actions button,
+.nav-auth-actions .nav-login-button {
+  background: transparent !important;
+  color: #c8a96b !important;
+  border: 1px solid #c8a96b !important;
+  padding: 11px 25px !important;
+  border-radius: 4px !important;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover animation */
+.nav-auth-actions button:hover,
+.nav-auth-actions .nav-login-button:hover {
+  background: #c8a96b !important;
+  color: #171714 !important;
+  box-shadow: 0 4px 18px rgba(200, 169, 107, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Click effect */
+.nav-auth-actions button:active,
+.nav-auth-actions .nav-login-button:active {
+  transform: translateY(0);
+}
+

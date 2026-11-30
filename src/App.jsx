@@ -2818,13 +2818,271 @@ function Footer() {
 
 
 
+   
+function AuthPage({ mode, onModeChange, onAuthSuccess }) {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setMessage("");
+    setMessageType("");
+
+    const email = formData.email.trim().toLowerCase();
+
+    try {
+      const users = JSON.parse(
+        localStorage.getItem("astrixUsers") || "[]"
+      );
+
+      if (!Array.isArray(users)) {
+        throw new Error("Invalid account data");
+      }
+
+      if (mode === "signup") {
+        if (formData.password.length < 6) {
+          setMessage("Password must contain at least 6 characters.");
+          setMessageType("error");
+          return;
+        }
+
+        if (formData.password !== formData.confirmPassword) {
+          setMessage("Passwords do not match.");
+          setMessageType("error");
+          return;
+        }
+
+        if (users.some((user) => user.email === email)) {
+          setMessage("An account with this email already exists.");
+          setMessageType("error");
+          return;
+        }
+
+        const newUser = {
+          name: formData.name.trim(),
+          email,
+          phone: formData.phone.trim(),
+          password: formData.password,
+        };
+
+        localStorage.setItem(
+          "astrixUsers",
+          JSON.stringify([...users, newUser])
+        );
+
+        onAuthSuccess({
+          name: newUser.name,
+          email: newUser.email,
+        });
+
+      } else {
+        const existingUser = users.find(
+          (user) =>
+            user.email === email &&
+            user.password === formData.password
+        );
+
+        if (!existingUser) {
+          setMessage("Invalid email or password.");
+          setMessageType("error");
+          return;
+        }
+
+        onAuthSuccess({
+          name: existingUser.name,
+          email: existingUser.email,
+        });
+      }
+    } catch (error) {
+      console.error("Authentication error:", error);
+      setMessage("Something went wrong. Please try again.");
+      setMessageType("error");
+    }
+  }
+
+  return (
+    <div className="auth-page">
+      <div className="auth-card">
+
+        <a href="#home" className="auth-brand">
+          ASTRIX<span>.</span>
+        </a>
+
+        <p className="eyebrow">WELCOME TO ASTRIX</p>
+
+        <h1 className="auth-heading">
+          {mode === "signup" ? "Create Account" : "Welcome Back"}
+        </h1>
+
+        <p>
+          {mode === "signup"
+            ? "Join us and enjoy your dining experience."
+            : "Login to continue your ASTRIX experience."}
+        </p>
+
+        {message && (
+          <div className={`auth-message ${messageType}`}>
+            {message}
+          </div>
+        )}
+
+        <form className="auth-form" onSubmit={handleSubmit}>
+
+          {mode === "signup" && (
+            <>
+              <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                value={formData.name}
+                onChange={handleChange}
+                minLength={2}
+                maxLength={60}
+                required
+              />
+
+              <input
+                type="tel"
+                name="phone"
+                placeholder="10-digit Phone Number"
+                value={formData.phone}
+                onChange={handleChange}
+                pattern="[0-9]{10}"
+                maxLength={10}
+                required
+              />
+            </>
+          )}
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+
+          {mode === "signup" && (
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="Confirm Password"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              required
+            />
+          )}
+
+          <button type="submit" className="auth-submit">
+            {mode === "signup" ? "CREATE ACCOUNT" : "LOGIN"} ↗
+          </button>
+
+        </form>
+
+        <p className="auth-switch">
+          {mode === "signup"
+            ? "Already have an account?"
+            : "Don't have an account?"}
+
+          <button
+            type="button"
+            onClick={() => {
+              setMessage("");
+              onModeChange(
+                mode === "signup" ? "login" : "signup"
+              );
+            }}
+          >
+            {mode === "signup" ? " Login" : " Sign Up"}
+          </button>
+        </p>
+
+        <a href="#home" className="auth-back">
+          ← Back to Restaurant
+        </a>
+
+      </div>
+    </div>
+  );
+}
+
+
 function App() {
+
+
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("astrixCurrentUser") || "null"
+      );
+    } catch {
+      return null;
+    }
+  });
+
+  const [authMode, setAuthMode] = useState("login");
+
+  function handleAuthSuccess(user) {
+    localStorage.setItem(
+      "astrixCurrentUser",
+      JSON.stringify(user)
+    );
+
+    setCurrentUser(user);
+    setAuthMode(null);
+  }
+  
+  function handleLogout() {
+  localStorage.removeItem("astrixCurrentUser");
+  setCurrentUser(null);
+  setAuthMode("login");
+}
+  
 
  useScrollReveal(
   ".hero, .about-image-wrapper, .about-main-image, .chef-image"
 );
   return (
     <div className="website">
+
+      {authMode && (
+        <AuthPage
+          mode={authMode}
+          onModeChange={setAuthMode}
+          onAuthSuccess={handleAuthSuccess}
+        />
+      )}
+
+      <div style={{ display: authMode ? "none" : "contents" }}>
+
+      </div>
 
       {/* Navigation */}
       <header className="navbar">
@@ -2842,9 +3100,43 @@ function App() {
   <a href="#gallery">Gallery</a>
   <a href="#contact">Contact</a>
 </nav>
-        <a href="#reservation" className="nav-button">
-          Book a Table ↗
-        </a>
+        <div className="nav-auth-actions">
+
+  {currentUser ? (
+    <>
+      <span className="nav-user-name">
+        Hi, {currentUser.name}
+      </span>
+
+      <button
+        type="button"
+        className="nav-button"
+        onClick={handleLogout}
+      >
+        Logout ↗
+      </button>
+    </>
+  ) : (
+    <>
+      <button
+        type="button"
+        className="nav-login-button"
+        onClick={() => setAuthMode("login")}
+      >
+        Login
+      </button>
+
+      <button
+        type="button"
+        className="nav-button"
+        onClick={() => setAuthMode("signup")}
+      >
+        Sign Up ↗
+      </button>
+    </>
+  )}
+
+</div>
       </header>
 
       {/* Hero Section */}
